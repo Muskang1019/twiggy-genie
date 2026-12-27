@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twiggy Genie</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff7ed;
+            color: #333;
+        }
+
+        header {
+            background: #fc8019;
+            color: white;
+            padding: 22px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 35px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #ddd;
+        }
+
+        h2 {
+            color: #fc8019;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #fc8019;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #e66c0a;
+        }
+
+        #chatSection {
+            display: none;
+        }
+
+        #chatMessages {
+            height: 350px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .message {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            white-space: pre-wrap;
+        }
+
+        .user {
+            background: #fff0df;
+            text-align: right;
+        }
+
+        .bot {
+            background: #f1f1f1;
+        }
+
+        #status {
+            margin-top: 12px;
+            color: #d35400;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>🍊 Twiggy Genie</header>
+
+<div class="container" id="profileSection">
+
+    <h2>Welcome to Twiggy Genie!</h2>
+    <p>Tell us your food preferences to get started.</p>
+
+    <label>Dietary Preference</label>
+    <select id="diet">
+        <option value="veg">Vegetarian</option>
+        <option value="jain">Jain</option>
+        <option value="eggetarian">Eggetarian</option>
+        <option value="nonveg">Non-Vegetarian</option>
+    </select>
+
+    <label>Allergies (comma separated)</label>
+    <input id="allergens" type="text" placeholder="Example: peanuts, dairy">
+
+    <label>Your City</label>
+    <select id="city">
+        <option>Bengaluru</option>
+        <option>Mumbai</option>
+        <option>Delhi</option>
+        <option>Hyderabad</option>
+        <option>Chennai</option>
+        <option>Pune</option>
+    </select>
+
+    <label>Budget (₹)</label>
+    <input id="budget" type="number" value="500" min="1">
+
+    <button onclick="createProfile()">Start Using Twiggy Genie</button>
+
+    <p id="status"></p>
+
+</div>
+
+
+<div class="container" id="chatSection">
+
+    <h2>Chat with Twiggy Genie 🤖</h2>
+
+    <div id="chatMessages"></div>
+
+    <input
+        type="text"
+        id="message"
+        placeholder="Ask me to find restaurants or order food..."
+        onkeydown="if(event.key === 'Enter') sendMessage()"
+    >
+
+    <button onclick="sendMessage()">Send Message</button>
+
+    <p id="chatStatus"></p>
+
+</div>
+
+
+<script>
+
+const API_URL = "http://127.0.0.1:8000";
+
+let authToken = "";
+
+async function createProfile() {
+
+    const status = document.getElementById("status");
+
+    status.innerText = "Creating your profile...";
+
+    const profile = {
+        diet: document.getElementById("diet").value,
+
+        allergens: document.getElementById("allergens").value
+            .split(",")
+            .map(item => item.trim())
+            .filter(item => item.length > 0),
+
+        city: document.getElementById("city").value,
+
+        budget: Number(document.getElementById("budget").value)
+    };
+
+    if (!profile.budget || profile.budget <= 0) {
+        status.innerText = "Please enter a valid budget.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            API_URL + "/api/eval/token",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(profile)
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Profile creation failed");
+        }
+
+        authToken = data.access_token || data.token;
+
+        if (!authToken) {
+            throw new Error("Authentication token missing in API response.");
+        }
+
+        document.getElementById("profileSection").style.display = "none";
+
+        document.getElementById("chatSection").style.display = "block";
+
+        addMessage("bot", "Hello! I'm Twiggy Genie. 🍊 How can I help you today?");
+
+    } catch (error) {
+
+        status.innerText = "Error: " + error.message;
+
+    }
+}
+
+
+function addMessage(sender, message) {
+
+    const chat = document.getElementById("chatMessages");
+
+    const div = document.createElement("div");
+
+    div.className = "message " + sender;
+
+    div.textContent = message;
+
+    chat.appendChild(div);
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+
+async function sendMessage() {
+
+    const input = document.getElementById("message");
+
+    const message = input.value.trim();
+
+    const status = document.getElementById("chatStatus");
+
+    if (!message) return;
+
+    addMessage("user", message);
+
+    input.value = "";
+
+    status.innerText = "Twiggy Genie is thinking...";
+
+    try {
+
+        const response = await fetch(
+            API_URL + "/api/chat",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + authToken
+                },
+
+                body: JSON.stringify({
+                    message: message
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Chat request failed");
+        }
+
+        addMessage("bot", data.response || "I couldn't generate a response.");
+
+    } catch (error) {
+
+        addMessage("bot", "Error: " + error.message);
+
+    }
+
+    status.innerText = "";
+
+}
+
+</script>
+
+</body>
+</html>

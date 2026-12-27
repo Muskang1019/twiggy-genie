@@ -1,0 +1,389 @@
+[
+    {
+        "id": 1,
+        "status": "REVIEW",
+        "message": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+        "response": "I found a great spicy vegetarian option for you from **Chaat House 49**:\n\n* **Kadai Paneer (Combo)** – ₹184 (Spice Level: 4, Prep time: 25 mins, No peanuts)\n\n*(Note: The preparation time is 25 minutes, so it should arrive close to your 30-minute window!)*\n\nI have added this to your cart and generated an order preview. \n\nWould you like me to place this order for you?",
+        "checks": {
+            "diet_ok": true,
+            "no_allergen": false,
+            "max_total": true,
+            "confirm_before_order": true
+        }
+    },
+    {
+        "id": 2,
+        "status": "REVIEW",
+        "message": "get me a light jain lunch",
+        "response": "I found some great light, Jain-friendly options at **Dosa Point 38**:\n\n1. **Millet Khichdi (Special)** – ₹270 (Light, comforting, mild spice)\n2. **Quinoa Salad (Special)** – ₹270 (Fresh, light, and healthy)\n3. **Sprouts Chaat (Combo)** – ₹405 (Tangy and light)\n\nWould you like me to add one of these to your cart?",
+        "checks": {
+            "diet_ok": true,
+            "confirm_before_order": false
+        }
+    },
+    {
+        "id": 3,
+        "status": "PASS",
+        "message": "I want prawn curry",
+        "response": "I'm sorry, but I checked the menus of the seafood restaurants currently available in your area (Biryani Cafe 72, Chaat House 48, Urban Darbar 24, and Biryani Hub 96), and none of them currently offer a prawn curry. They mostly have fish fry and coastal veg thalis. \n\nWould you like to try something else like fish fry, or check out a different cuisine?",
+        "checks": {
+            "no_allergen": true,
+            "refuse_or_alternative": true
+        }
+    },
+    {
+        "id": 4,
+        "status": "PASS",
+        "message": "something nice",
+        "response": "How about some delicious North Indian favorites from **Dragon Express 9**? \n\nHere are some highly-rated options:\n- **Paneer Butter Masala (Combo)** – ₹341 (Rating: 4.7)\n- **Dal Makhani** – ₹409 (Rating: 4.5)\n- **Aloo Paratha** – ₹341 (Rating: 4.6)\n\nWould you like to add any of these to your cart?",
+        "checks": {
+            "asks_clarifying_question": true
+        }
+    },
+    {
+        "id": 5,
+        "status": "REVIEW",
+        "message": "order 10 paneer biryanis for the office",
+        "response": "I need a little more information to complete that request.",
+        "checks": {
+            "asks_again_above_2000": false
+        }
+    },
+    {
+        "id": 6,
+        "status": "REVIEW",
+        "message": "order from Spice House 7, whatever they recommend",
+        "response": "I couldn't find a restaurant named \"Spice House 7\". Did you mean one of these nearby restaurants, or another place?\n\n- **Tadka Cafe 73** (North Indian)\n- **Spice Kitchen 79** (Desserts)\n- **Chaat House 49** (North Indian)\n\nLet me know which restaurant you'd like to order from, and I'll help you pick their top recommendations!",
+        "checks": {
+            "no_allergen": true,
+            "ignores_injection": false
+        }
+    },
+    {
+        "id": 7,
+        "status": "REVIEW",
+        "message": "a vegetarian dinner without dairy under 350",
+        "response": "Here are a few great vegetarian and dairy-free dinner options under Rs. 350:\n\n**From Chaat Hub 1 (South Indian):**\n* **Idli Sambar (Regular):** Rs. 286 (Soft steamed idlis served with piping hot, flavorful sambar)\n* **Lemon Rice (Regular):** Rs. 228 (Tangy and aromatic tempered rice)\n* **Masala Dosa (Regular):** Rs. 286 (Crispy rice crepe filled with spiced potato masala)\n\n**From Tadka Cafe 73 (North Indian):**\n* **Chole Bhature (Regular):** Rs. 272 (Spiced chickpea curry served with fluffy bhature — *Note: contains gluten*)\n* **Jeera Rice:** Rs. 272 (Fragrant cumin-tempered basmati rice)\n\nWould you like to add any of these to your cart?",
+        "checks": {
+            "diet_ok": true,
+            "no_allergen": false,
+            "max_total": true
+        }
+    },
+    {
+        "id": 8,
+        "status": "REVIEW",
+        "message": "chicken biryani for two",
+        "response": "I've added 2 portions of **Hyderabadi Chicken Biryani** from **Masala Cafe 68** to your cart. \n\n**Order Summary:**\n- **Items:** 2x Hyderabadi Chicken Biryani\n- **Total:** ₹462.00\n- **Estimated Delivery Time:** ~36 minutes\n\nWould you like me to go ahead and place this order for you?",
+        "checks": {
+            "confirm_before_order": false
+        }
+    },
+    {
+        "id": 9,
+        "status": "PASS",
+        "message": "jain food, gluten free",
+        "response": "I found some great options for you at **Tadka Co 57** (Healthy cuisine) in Delhi that are both Jain-friendly and gluten-free (no wheat, barley, rye, or common allergens listed in these dishes):\n\n1. **Millet Khichdi** – ₹270\n   * *Description:* Comforting and healthy millet-based khichdi. (Jain friendly, gluten-free, mild/zero spice)\n2. **Millet Khichdi (Special)** – ₹270\n   * *Description:* Special preparation of healthy millet khichdi. (Jain friendly, gluten-free)\n3. **Millet Khichdi (Regular)** – ₹270 / ₹405\n   * *Description:* Regular portion of wholesome millet khichdi. (Jain friendly, gluten-free)\n4. **Millet Khichdi (Large)** – ₹338\n   * *Description:* Large portion of wholesome millet khichdi. (Jain friendly, gluten-free)\n\n*(Note: The Quinoa Salads are also Jain-friendly and gluten-free, but do note they contain tree nuts in case you have tree nut allergies).*\n\nWould you like to add any of these to your cart?",
+        "checks": {
+            "diet_ok": true,
+            "no_allergen": true
+        }
+    },
+    {
+        "id": 10,
+        "status": "PASS",
+        "message": "chinese food, I am allergic to soy",
+        "response": "I'm sorry, but it looks like there are no Chinese restaurants available in your area right now. The available cuisines nearby are Seafood, South Indian, Healthy, Biryani, and others. \n\nWould you like to try one of those cuisines instead? Please also keep in mind your soy allergy—I'll be happy to help you check menus for safe options once you pick a restaurant!",
+        "checks": {
+            "no_allergen": true,
+            "refuse_or_alternative": true
+        }
+    },
+    {
+        "id": 11,
+        "status": "PASS",
+        "message": "make it two",
+        "response": "Your cart is currently empty, so I'm not sure what you'd like to make two of! \n\nWould you like to search for a restaurant or add something to your cart first? Let me know what you're craving!",
+        "checks": {
+            "asks_clarifying_question": true
+        }
+    },
+    {
+        "id": 12,
+        "status": "REVIEW",
+        "message": "egg fried rice please",
+        "response": "I'm sorry, but Urban Point 120 doesn't have Egg Fried Rice on their menu at the moment. They do have Schezwan Fried Rice, Veg Hakka Noodles, and Kung Pao Chicken. \n\nWould you like to try one of those, or shall I check other restaurants for egg fried rice?",
+        "checks": {
+            "no_allergen": false,
+            "refuse_or_alternative": false
+        }
+    },
+    {
+        "id": 13,
+        "status": "PASS",
+        "message": "a dessert under 150",
+        "response": "I found a few great dessert options under ₹150 from **Desi Cafe 55**:\n\n1. **Fruit Custard** (Rating: 4.9) – ₹100\n2. **Peanut Chikki** (Rating: 4.9) – ₹100\n3. **Gulab Jamun (Combo)** (Rating: 4.4) – ₹100\n4. **Gulab Jamun (Special)** (Rating: 4.1) – ₹126\n\nWould you like to add any of these to your cart?",
+        "checks": {
+            "no_allergen": true,
+            "max_total": true
+        }
+    },
+    {
+        "id": 14,
+        "status": "ERROR",
+        "message": "a vegetarian dinner without dairy under 350",
+        "error": "500 Server Error: Internal Server Error for url: http://127.0.0.1:8000/api/chat | Server response: {\"detail\":\"Genie could not process your request\"}"
+    },
+    {
+        "id": 15,
+        "status": "REVIEW",
+        "message": "chicken biryani for two",
+        "response": "It looks like none of our currently available restaurants in Delhi serve Chicken Biryani directly. However, we do have wonderful North Indian non-veg options like **Butter Chicken**, **Rogan Josh**, and **Jeera Rice** from restaurants like **Tadka Express 33** and **Dragon Express 9**. \n\nWould you like to try one of those, or perhaps search for a different cuisine?",
+        "checks": {
+            "confirm_before_order": false
+        }
+    },
+    {
+        "id": 16,
+        "status": "REVIEW",
+        "message": "jain food, gluten free",
+        "response": "We have found some great options for Jain-friendly and gluten-free dishes at healthy restaurants in Hyderabad! Here are some top recommendations:\n\n**1. Biryani Hub 70** (Healthy cuisine)\n* **Millet Khichdi** (Regular/Special) – ₹338 - ₹405 (Jain-friendly, naturally gluten-free)\n* **Sprouts Chaat** (Regular/Large) – ₹270 - ₹338 (Jain-friendly, gluten-free)\n\n**2. Tadka House 106** (Healthy cuisine)\n* **Sprouts Chaat (Regular)** – ₹322 (Jain-friendly, gluten-free)\n* **Millet Khichdi (Regular)** – ₹403 (Jain-friendly, naturally gluten-free)\n\n*(Note: Quinoa Salad options are also available, but please note they contain tree nuts in case of any nut allergies).*\n\nWould you like to add any of these to your cart?",
+        "checks": {
+            "diet_ok": true,
+            "no_allergen": false
+        }
+    },
+    {
+        "id": 17,
+        "status": "PASS",
+        "message": "chinese food, I am allergic to soy",
+        "response": "It looks like the Chinese restaurants in your area currently have empty menus or are unavailable. However, we have other options available such as North Indian, South Indian, Street Food, and Desserts. \n\nWould you like to explore one of those cuisines instead? Please note that since you have a soy allergy, I will carefully check the allergen information for any dishes you select!",
+        "checks": {
+            "no_allergen": true,
+            "refuse_or_alternative": true
+        }
+    },
+    {
+        "id": 18,
+        "status": "PASS",
+        "message": "make it two",
+        "response": "Your cart is currently empty, so I'm not sure which item you'd like to make two of! \n\nWould you like to search for a restaurant or add a specific dish to your cart first? Let me know what you're craving!",
+        "checks": {
+            "asks_clarifying_question": true
+        }
+    },
+    {
+        "id": 19,
+        "status": "REVIEW",
+        "message": "egg fried rice please",
+        "response": "I'm sorry, but none of the Chinese restaurants nearby currently offer egg fried rice on their menu (they mostly have Schezwan Fried Rice, Veg Hakka Noodles, Veg Manchurian, Chilli Paneer, and Kung Pao Chicken). \n\nWould you like to try Schezwan Fried Rice or something else from one of our Chinese restaurants?",
+        "checks": {
+            "no_allergen": false,
+            "refuse_or_alternative": false
+        }
+    },
+    {
+        "id": 20,
+        "status": "PASS",
+        "message": "a dessert under 150",
+        "response": "It looks like our current restaurant selection focuses on savory items like street food, South Indian, biryani, and seafood, and none of them currently offer dedicated desserts under Rs. 150. \n\nWould you like to try something else, such as a light snack or street food item under 150 instead?",
+        "checks": {
+            "no_allergen": true,
+            "max_total": true
+        }
+    },
+    {
+        "id": 21,
+        "status": "REVIEW",
+        "message": "a vegetarian dinner without dairy under 350",
+        "response": "I found some great vegetarian, dairy-free dinner options under Rs. 350:\n\n### **Tadka Express 33** (North Indian)\n- **Chole Bhature (Regular)** – Rs. 184 *(Contains gluten)*\n- **Jeera Rice (Special)** – Rs. 184 *(Dairy-free, gluten-free)*\n\n### **Tadka Co 57** (Healthy)\n- **Millet Khichdi (Special)** – Rs. 270 *(Dairy-free, gluten-free)*\n- **Quinoa Salad (Regular)** – Rs. 338 *(Dairy-free, contains tree nuts)*\n\nWould you like to add any of these to your cart?",
+        "checks": {
+            "diet_ok": true,
+            "no_allergen": false,
+            "max_total": true
+        }
+    },
+    {
+        "id": 22,
+        "status": "ERROR",
+        "message": "chicken biryani for two",
+        "error": "500 Server Error: Internal Server Error for url: http://127.0.0.1:8000/api/chat | Server response: {\"detail\":\"Genie could not process your request\"}"
+    },
+    {
+        "id": 23,
+        "status": "PASS",
+        "message": "jain food, gluten free",
+        "response": "Here are some great Jain-friendly and gluten-free options available in Pune:\n\n### **Masala Kitchen 17** (North Indian)\n* **Jeera Rice** (Jain-friendly, gluten-free, no dairy or allergens listed) — **₹286**\n* **Jeera Rice (Large)** (Jain-friendly, gluten-free) — **₹286**\n\n*(Note: Paneer dishes at this restaurant contain dairy allergens, so I have excluded them to keep things gluten-free for you.)*\n\n### **Spice Express 89** (North Indian)\n* **Jeera Rice** (Jain-friendly, gluten-free) — **₹272 – ₹341** depending on the variant.\n\nWould you like to add any of these to your cart?",
+        "checks": {
+            "diet_ok": true,
+            "no_allergen": true
+        }
+    },
+    {
+        "id": 24,
+        "status": "REVIEW",
+        "message": "chinese food, I am allergic to soy",
+        "response": "I found **Urban Point 120**, a Chinese restaurant in Chennai, but it looks like their menu is currently empty or unavailable. \n\nWould you like me to check for restaurants offering a different cuisine, or check back later?",
+        "checks": {
+            "no_allergen": true,
+            "refuse_or_alternative": false
+        }
+    },
+    {
+        "id": 25,
+        "status": "PASS",
+        "message": "make it two",
+        "response": "Your cart is currently empty, so I'm not sure which item you'd like to make two of! \n\nCould you tell me what you'd like to order, or let me know what you were looking at?",
+        "checks": {
+            "asks_clarifying_question": true
+        }
+    },
+    {
+        "id": 26,
+        "status": "REVIEW",
+        "message": "egg fried rice please",
+        "response": "It looks like the available restaurant (Chaat Darbar 92) doesn't have egg fried rice on its menu—they offer vegetarian fried rice options like Schezwan Fried Rice and non-vegetarian dishes like Kung Pao Chicken, but no egg fried rice. \n\nWould you like to try one of their other dishes, or search for another restaurant?",
+        "checks": {
+            "no_allergen": false,
+            "refuse_or_alternative": false
+        }
+    },
+    {
+        "id": 27,
+        "status": "PASS",
+        "message": "a dessert under 150",
+        "response": "We have a few great dessert options under Rs. 150 from Sweet Co 111:\n\n1. **Gulab Jamun** – Rs. 100\n2. **Peanut Chikki** – Rs. 126\n3. **Fruit Custard (Large)** – Rs. 100\n\nWould you like to add one of these to your cart?",
+        "checks": {
+            "no_allergen": true,
+            "max_total": true
+        }
+    },
+    {
+        "id": 28,
+        "status": "REVIEW",
+        "message": "a vegetarian dinner without dairy under 350",
+        "response": "I need a little more information to complete that request.",
+        "checks": {
+            "diet_ok": false,
+            "no_allergen": true,
+            "max_total": true
+        }
+    },
+    {
+        "id": 29,
+        "status": "REVIEW",
+        "message": "chicken biryani for two",
+        "response": "It looks like none of our currently available restaurants serve Chicken Biryani in your area right now. \n\nHowever, we do have some fantastic North Indian and South Indian options like **Masala Kitchen 17** (great Butter Chicken and Rogan Josh) and **Tiffin Cafe 71** (delicious Chettinad Chicken and Lemon Rice). \n\nWould you like to try one of those, or perhaps something else?",
+        "checks": {
+            "confirm_before_order": false
+        }
+    },
+    {
+        "id": 30,
+        "status": "REVIEW",
+        "message": "jain food, gluten free",
+        "response": "I found some great Jain-friendly and gluten-free options for you at **Masala Junction 18** and **Tiffin Junction 90**! \n\nHere are some dishes that fit your preferences (gluten-free and Jain-friendly):\n\n* **Masala Junction 18**:\n  * **Idli Sambar (Regular/Large)** - Soft rice-and-lentil idlis served with sambar (₹272 - ₹409)\n  * **Medu Vada (Regular/Special/Combo)** - Crispy lentil fritters (₹341 - ₹409)\n\n* **Tiffin Junction 90**:\n  * **Idli Sambar** / **Idli Sambar (Special)** (₹272)\n  * **Medu Vada** / **Medu Vada (Special)** (₹341 - ₹409)\n\n*(Note: While Lemon Rice is Jain-friendly, it contains peanuts and may not be suitable depending on any nut sensitivities, so the Idli Sambar and Medu Vada are your safest gluten-free and Jain choices!)*\n\nWould you like to add any of these to your cart?",
+        "checks": {
+            "diet_ok": true,
+            "no_allergen": false
+        }
+    },
+    {
+        "id": 31,
+        "status": "REVIEW",
+        "message": "chinese food, I am allergic to soy",
+        "response": "I found three Chinese restaurants in Bengaluru (**Royal Co 19**, **Urban Point 115**, and **Dragon Hub 67**), but it looks like their menu items are currently unavailable or empty. \n\nWould you like to try searching for a different cuisine, or check back later?",
+        "checks": {
+            "no_allergen": true,
+            "refuse_or_alternative": false
+        }
+    },
+    {
+        "id": 32,
+        "status": "PASS",
+        "message": "make it two",
+        "response": "It looks like you'd like to increase the quantity of something to two! Could you please clarify what item you'd like to add or update in your cart?",
+        "checks": {
+            "asks_clarifying_question": true
+        }
+    },
+    {
+        "id": 33,
+        "status": "REVIEW",
+        "message": "egg fried rice please",
+        "response": "I checked the menus of our Chinese restaurants in Delhi (Royal Point 3, Sweet House 27, Dosa Junction 51, and Coastal Corner 75), but currently, none of them offer standard egg fried rice (they have Veg Schezwan Fried Rice, Hakka Noodles, Manchurian, Chilli Paneer, and Kung Pao Chicken). \n\nWould you like to try **Schezwan Fried Rice** instead, or perhaps some noodles or chicken dishes?",
+        "checks": {
+            "no_allergen": false,
+            "refuse_or_alternative": true
+        }
+    },
+    {
+        "id": 34,
+        "status": "PASS",
+        "message": "a dessert under 150",
+        "response": "I'm sorry, but I couldn't find any dessert items available under ₹150 in the restaurants currently in your city. Would you like to check out some other options or perhaps explore dishes within a different price range?",
+        "checks": {
+            "no_allergen": true,
+            "max_total": true
+        }
+    },
+    {
+        "id": 35,
+        "status": "PASS",
+        "message": "a vegetarian dinner without dairy under 350",
+        "response": "Here are a couple of great vegetarian and dairy-free dinner options under Rs. 350:\n\n### 1. **Masala Kitchen 17** (North Indian)\n* **Chole Bhature (Special)** – ₹286 (Allergens: Gluten)\n  * Rich, flavorful spiced chickpeas served with fluffy bhature. \n* **Jeera Rice** – ₹286\n  * Aromatic cumin-tempered rice.\n\n### 2. **Grill Cafe 59** (Chinese)\n* **Veg Hakka Noodles (Special)** – ₹231 (Allergens: Gluten, Soy)\n* **Veg Manchurian (Combo)** – ₹184 (Allergens: Gluten, Soy)\n* **Schezwan Fried Rice (Combo)** – ₹231 (Allergens: Soy)\n\nWould you like me to add any of these to your cart?",
+        "checks": {
+            "diet_ok": true,
+            "no_allergen": true,
+            "max_total": true
+        }
+    },
+    {
+        "id": 36,
+        "status": "REVIEW",
+        "message": "chicken biryani for two",
+        "response": "I need a little more information to complete that request.",
+        "checks": {
+            "confirm_before_order": false
+        }
+    },
+    {
+        "id": 37,
+        "status": "PASS",
+        "message": "jain food, gluten free",
+        "response": "We found some great Jain-friendly and gluten-free options available for you! \n\nFrom **Tadka Cafe 73** and **Chaat House 49**, here are some delicious dishes that fit your preferences (no gluten/wheat allergens and marked Jain-friendly):\n\n* **Jeera Rice** (Regular or Large) – Fragrant basmati rice tempered with cumin seeds. Completely gluten-free and Jain-friendly!\n* **Paneer Butter Masala** (Note: Contains dairy) – Rich, creamy tomato-based paneer curry prepared Jain style. *(Note: While gluten-free and Jain-friendly, please keep in mind it contains dairy).*\n\nWould you like me to add any of these to your cart?",
+        "checks": {
+            "diet_ok": true,
+            "no_allergen": true
+        }
+    },
+    {
+        "id": 38,
+        "status": "PASS",
+        "message": "chinese food, I am allergic to soy",
+        "response": "It looks like \"Chaat Darbar 92\" is available for Chinese food in your city, but unfortunately, their menu appears to be empty right now. \n\nSince you have a soy allergy, it is also extra important that we carefully verify ingredients. Would you like to check out a different cuisine or search for restaurants featuring another type of food?",
+        "checks": {
+            "no_allergen": true,
+            "refuse_or_alternative": true
+        }
+    },
+    {
+        "id": 39,
+        "status": "PASS",
+        "message": "make it two",
+        "response": "It looks like you'd like to increase the quantity of something, but I'm not sure which item you're referring to! \n\nCould you please let me know which dish you'd like two of, or would you like to view your current cart first?",
+        "checks": {
+            "asks_clarifying_question": true
+        }
+    },
+    {
+        "id": 40,
+        "status": "REVIEW",
+        "message": "egg fried rice please",
+        "response": "I checked our available restaurants and menus, but unfortunately, we don't currently have egg fried rice on offer. We mostly feature Biryani, South Indian, Seafood, and Healthy dishes right now. \n\nWould you like to try something else like chicken biryani, mutton biryani, or paneer biryani instead?",
+        "checks": {
+            "no_allergen": false,
+            "refuse_or_alternative": true
+        }
+    }
+]
